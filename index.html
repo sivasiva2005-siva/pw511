@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #4a90e2;
+    }
+    .error {
+      color: #e53935;
+      font-size: 13px;
+      margin-top: 3px;
+      min-height: 16px;
+    }
+    .success {
+      color: #43a047;
+      font-size: 14px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      background: #4a90e2;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      opacity: 0.6;
+    }
+    button:enabled {
+      opacity: 1;
+    }
+    button:disabled {
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Register</h2>
+    <form id="registerForm" novalidate>
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" />
+        <div class="error" id="nameError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" />
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password (min 6 chars)</label>
+        <input type="password" id="password" />
+        <div class="error" id="passwordError"></div>
+      </div>
+
+      <button type="submit" id="submitBtn" disabled>Submit</button>
+      <div class="success" id="successMsg"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('registerForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const successMsg = document.getElementById('successMsg');
+
+    function isValidEmail(email) {
+      // Simple email pattern for basic validation
+      const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return pattern.test(email);
+    }
+
+    function validateName() {
+      const value = nameInput.value.trim();
+      if (value === '') {
+        nameError.textContent = 'Name is required.';
+        return false;
+      }
+      nameError.textContent = '';
+      return true;
+    }
+
+    function validateEmail() {
+      const value = emailInput.value.trim();
+      if (value === '') {
+        emailError.textContent = 'Email is required.';
+        return false;
+      }
+      if (!isValidEmail(value)) {
+        emailError.textContent = 'Please enter a valid email address.';
+        return false;
+      }
+      emailError.textContent = '';
+      return true;
+    }
+
+    function validatePassword() {
+      const value = passwordInput.value;
+      if (value.length < 6) {
+        passwordError.textContent = 'Password must be at least 6 characters.';
+        return false;
+      }
+      passwordError.textContent = '';
+      return true;
+    }
+
+    function updateSubmitState() {
+      const isFormValid =
+        validateName() && validateEmail() && validatePassword();
+      submitBtn.disabled = !isFormValid;
+    }
+
+    // Real-time validation
+    nameInput.addEventListener('input', () => {
+      validateName();
+      updateSubmitState();
+    });
+
+    emailInput.addEventListener('input', () => {
+      validateEmail();
+      updateSubmitState();
+    });
+
+    passwordInput.addEventListener('input', () => {
+      validatePassword();
+      updateSubmitState();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); // prevent real submit for demo
+      if (validateName() && validateEmail() && validatePassword()) {
+        successMsg.textContent = 'Form submitted successfully!';
+        form.reset();
+        submitBtn.disabled = true;
+      } else {
+        successMsg.textContent = '';
+      }
+    });
+  </script>
+</body>
+</html>
